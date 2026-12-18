@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoSpa — автомойка в Алматы, Ораза Жандосова 39/3</title>
+<meta name="description" content="AutoSpa — автомойка в Бостандыкском районе Алматы: комплексная и бесконтактная мойка, химчистка салона, мойка двигателя и днища, полировка кузова. Ежедневно 08:00–23:00, запись по телефону и в WhatsApp.">
+<link rel="canonical" href="https://pro100site.github.io/autospa-zhandosova/">
+<meta name="theme-color" content="#EEF0F3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AutoSpa">
+<meta property="og:title" content="AutoSpa — автомойка в Алматы, Ораза Жандосова 39/3">
+<meta property="og:description" content="AutoSpa — автомойка в Бостандыкском районе Алматы: комплексная и бесконтактная мойка, химчистка салона, мойка двигателя и днища, полировка кузова. Ежедневно 08:00–23:00, запись по телефону и в WhatsApp.">
+<meta property="og:url" content="https://pro100site.github.io/autospa-zhandosova/">
+<meta property="og:image" content="https://pro100site.github.io/autospa-zhandosova/img/og-cover.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="ru_KZ">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Onest:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap");
+:root{
+--bg:#EEF0F3;--paper:#FFFFFF;--ink:#0F1720;--text:#27303A;--muted:#66717E;
+--blue:#1F5BFF;--blue-d:#1543C4;--tint:#E7EDFF;--line:#D7DCE3;--line2:#BFC7D1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 "Onest",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{border:0;margin:0;color:var(--ink)}
+h1,h2{font-family:"Unbounded","Onest",system-ui,sans-serif;font-weight:600;line-height:1.06;letter-spacing:-.01em}
+h1{font-size:clamp(2.05rem,9.4vw,4.15rem);overflow-wrap:anywhere}
+h2{font-size:clamp(1.6rem,6.6vw,2.7rem);overflow-wrap:break-word}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 18px}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hd-in{display:flex;align-items:center;gap:8px;min-height:58px;padding:0 14px;max-width:1140px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;flex:1 1 auto;min-width:0;overflow:hidden}
+.logo svg{width:28px;height:28px;flex:none}
+.logo b{font:700 20px/1 "Unbounded",system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.logo i{display:none;font:500 10.5px/1.1 "Onest",sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.hd-tel{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 11px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:600 12px/1 "Onest",sans-serif;white-space:nowrap}
+.hd-tel svg{width:14px;height:14px;flex:none}
+.nav{display:none;gap:20px;flex:0 0 auto}
+.nav a{font:500 13px/1 "Onest",sans-serif;color:var(--muted);text-decoration:none;padding:8px 0}
+.nav a:hover{color:var(--ink)}
+@media(min-width:560px){.logo b{font-size:22px}.hd-tel{font-size:13.5px;padding:0 14px}}
+@media(min-width:700px){.logo i{display:block}}
+@media(min-width:1040px){.nav{display:flex;margin-left:8px}}
+
+/* hero band */
+.hero-band{position:relative;height:min(60vh,520px);min-height:360px;overflow:hidden;background:#0B1220}
+.hero-band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,15,25,.18) 0%,rgba(9,15,25,.5) 55%,rgba(9,15,25,.9) 100%)}
+.hero-txt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:26px}
+.kick{display:inline-flex;align-items:center;gap:8px;font:600 10.5px/1.35 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#BFD0FF;margin-bottom:12px}
+.kick:before{content:"";width:8px;height:8px;border-radius:2px;background:var(--blue);flex:none}
+.hero h1{color:#fff;text-shadow:0 2px 24px rgba(6,12,22,.45)}
+.lead{margin:14px 0 0;max-width:36em;font-size:clamp(14.5px,3.9vw,17px);line-height:1.55;color:#DCE4F0}
+.hero-act{display:grid;gap:14px;padding-top:18px;padding-bottom:20px;background:var(--paper);border-bottom:1px solid var(--line)}
+@media(min-width:860px){.hero-act{grid-template-columns:1fr auto;align-items:center;gap:30px}}
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:440px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 14px;border-radius:999px;font:600 15px/1.1 "Onest",sans-serif;text-decoration:none;text-align:center;border:2px solid transparent;transition:transform .15s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-p{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn-s{background:#fff;color:var(--ink);border-color:var(--line2)}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;margin:0;font:500 13px/1.4 "Onest",sans-serif;color:var(--muted)}
+.rate b{color:var(--ink);font-weight:700}
+.rate .stars{color:#F2A400;letter-spacing:1.5px;font-size:14px;white-space:nowrap}
+
+/* facts strip */
+.strip{background:var(--ink);color:#fff}
+.strip-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:1140px;margin:0 auto}
+.strip div{min-width:0;padding:13px 14px;border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+.strip div:nth-child(2n){border-right:0}
+.strip div:nth-last-child(-n+2){border-bottom:0}
+.strip b{display:block;font-family:"Unbounded",system-ui,sans-serif;font-weight:600;font-size:clamp(14px,4.55vw,19px);line-height:1.2;color:#fff;white-space:nowrap}
+@media(max-width:360px){.strip b{font-size:13px}}
+.strip span{display:block;margin-top:3px;font-size:11.5px;line-height:1.35;color:#9FB0C6}
+@media(min-width:780px){.strip-in{grid-template-columns:repeat(4,minmax(0,1fr))}.strip div{border-bottom:0;border-right:1px solid rgba(255,255,255,.12)}.strip div:last-child{border-right:0}}
+
+/* sections */
+.sec{padding:52px 0 0}
+.sec-head{margin-bottom:20px}
+.idx{display:inline-block;font:600 11.5px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--blue);letter-spacing:.08em;margin-bottom:9px}
+.sec-head p{margin:10px 0 0;font-size:14.5px;line-height:1.55;color:var(--muted);max-width:52em}
+
+/* price rows */
+.price{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.prow{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:baseline;padding:15px 16px;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:0}
+.pn{display:block;font:600 16.5px/1.3 "Onest",sans-serif;color:var(--ink)}
+.pn em{font:600 11px/1 "IBM Plex Mono",monospace;font-style:normal;color:var(--blue);margin-right:8px;letter-spacing:.02em}
+.pp{font:700 14.5px/1.3 "Onest",sans-serif;color:var(--blue);white-space:nowrap;text-align:right}
+.pd{grid-column:1/-1;display:block;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.note{display:flex;gap:9px;align-items:flex-start;margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--tint);font-size:13.5px;line-height:1.5;color:#1B2A48}
+.note svg{width:17px;height:17px;flex:none;margin-top:2px;color:var(--blue)}
+
+/* chips */
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:780px){.chips{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+.chip{display:flex;gap:10px;align-items:flex-start;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px}
+.chip svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--blue)}
+.chip b{display:block;font:600 14.5px/1.3 "Onest",sans-serif;color:var(--ink)}
+.chip span{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:760px){.gal{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+.gal figure{position:relative;margin:0;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#0B1220}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:24px 10px 9px;font:600 10px/1.25 "Onest",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#F2F5FA;background:linear-gradient(180deg,rgba(9,15,25,0),rgba(9,15,25,.86))}
+
+/* steps */
+.steps{display:grid;gap:12px}
+@media(min-width:860px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px}
+.step .n{display:block;font:600 30px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--blue);margin-bottom:12px}
+.step h3{display:block;font:600 1.12rem/1.3 "Onest",sans-serif;margin-bottom:6px}
+.step p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+
+/* reviews */
+.revs{display:grid;gap:12px}
+@media(min-width:880px){.revs{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
+.rev{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px}
+.rev:before{content:"";display:block;width:26px;height:3px;border-radius:2px;background:var(--blue);margin-bottom:12px}
+.rev p{margin:0;font-size:15px;line-height:1.55;color:var(--text)}
+.rev .who{display:block;margin-top:12px;font:600 10px/1.3 "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.more{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:6px;font:600 13.5px/1.2 "Onest",sans-serif;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.more svg{width:15px;height:15px;flex:none}
+
+/* contacts */
+.mapbox{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--paper)}
+#map{height:320px;width:100%}
+.mapnote{display:flex;align-items:center;gap:8px;margin:0;padding:11px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.mapnote svg{width:15px;height:15px;flex:none;color:var(--blue)}
+.cc{display:grid;gap:10px;margin:12px 0 0}
+@media(min-width:760px){.cc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cc .wide{grid-column:1/-1}
+@media(min-width:760px){.cc .wide{grid-column:auto}}
+.card{display:block;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none}
+.card:active{background:#F6F9FF}
+.card .lb{display:block;font:600 10px/1.2 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.card .vl{display:block;font:600 16.5px/1.3 "Onest",sans-serif;color:var(--ink);word-break:break-word}
+.card .ex{display:block;margin-top:4px;font-size:13px;line-height:1.4;color:var(--muted)}
+.contacts-grid{display:grid;gap:12px}
+@media(min-width:900px){.contacts-grid{grid-template-columns:1fr 1fr;gap:18px;align-items:start}.contacts-grid .cc{margin:0}}
+
+/* final */
+.final{padding:0 0 0;margin:52px 0 0}
+.final-in{margin:0;border-radius:26px;background:linear-gradient(135deg,#1F5BFF 0%,#1543C4 100%);color:#fff;padding:30px 18px 28px;overflow:hidden;position:relative}
+@media(min-width:860px){.final-in{padding:44px 40px}}
+.final-in:after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;border:26px solid rgba(255,255,255,.1)}
+.final h2{position:relative;z-index:1;color:#fff}
+.final p{position:relative;z-index:1;margin:12px 0 0;max-width:40em;font-size:15px;line-height:1.55;color:#D9E3FF}
+.final .cta{position:relative;z-index:1;margin-top:20px;max-width:460px}
+.final .btn-p{background:#fff;color:var(--blue-d);border-color:#fff}
+.final .btn-s{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+
+/* footer */
+footer{margin-top:44px;background:var(--paper);border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.ft{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:22px}
+.ft a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.made{display:inline-flex;align-items:center;gap:4px;min-height:44px}
+.made a{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+/* sticky mobile bar */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(15,23,32,.08);transform:translateY(130%);transition:transform .25s ease}
+.sticky.show{transform:none}
+.sticky .btn{min-height:50px}
+@media(min-width:900px){.sticky{display:none}}
+body{padding-bottom:74px}
+@media(min-width:900px){body{padding-bottom:0}}
+
+/* reveal: контент виден без JS */
+.reveal{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* финальные правила: равная ширина кнопок в группах — в самом конце CSS */
+.cta{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cta .btn{width:100%}
+.sticky .btn{width:100%}
+@media(max-width:380px){.logo b{font-size:18px}.hd-tel{font-size:11.5px;padding:0 9px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoWash","name":"AutoSpa","description":"AutoSpa — автомойка в Бостандыкском районе Алматы: комплексная и бесконтактная мойка, химчистка салона, мойка двигателя и днища, полировка кузова. Ежедневно 08:00–23:00, запись по телефону и в WhatsApp.","url":"https://pro100site.github.io/autospa-zhandosova/","telephone":"+77017765772","image":"https://pro100site.github.io/autospa-zhandosova/img/og-cover.jpg","address":{"@type":"PostalAddress","streetAddress":"улица Ораза Жандосова, 39/3","addressLocality":"Алматы","postalCode":"050071","addressCountry":"KZ"},"geo":{"@type":"GeoCoordinates","latitude":43.227714,"longitude":76.890402},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"23:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.6","reviewCount":"42"}}</script>
+</head>
+<body>
+<header>
+  <div class="hd-in">
+    <a class="logo" href="#top" aria-label="AutoSpa — на главную"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#1F5BFF"/><path d="M14 5.4c3.5 4.4 5.7 7.5 5.7 10.5a5.7 5.7 0 1 1-11.4 0c0-3 2.2-6.1 5.7-10.5Z" fill="#fff"/><path d="M11 17.4a3 3 0 0 0 3 3" fill="none" stroke="#1F5BFF" stroke-width="1.6" stroke-linecap="round"/></svg><b>AutoSpa</b><i>автомойка · Алматы</i></a>
+    <nav class="nav">
+      <a href="#services">Услуги</a>
+      <a href="#how">Как проходит визит</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="hd-tel" href="tel:+77017765772"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>+7 701 776 57 72</a>
+  </div>
+</header>
+<main>
+<section class="hero" id="top">
+  <div class="hero-band">
+    <img src="img/hero.jpg" alt="Автомойка AutoSpa: автомобиль в пене в боксе" width="1280" height="720" fetchpriority="high">
+    <div class="hero-ov"></div>
+    <div class="wrap hero-txt">
+      <span class="kick">Алматы · Бостандыкский район · Ораза Жандосова, 39/3</span>
+      <h1>Химчистка салона<br>и мойка на<br>Жандосова</h1>
+      <p class="lead">AutoSpa — автомойка в Бостандыкском районе: комплексная и бесконтактная мойка, химчистка салона, мойка двигателя и днища, полировка кузова. Ежедневно с 08:00 до 23:00.</p>
+    </div>
+  </div>
+  <div class="wrap hero-act">
+    <div class="cta">
+      <a class="btn btn-p" href="https://wa.me/77017765772?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B9%D0%BA%D0%B8%20AutoSpa%20%28%D0%9E%D1%80%D0%B0%D0%B7%D0%B0%20%D0%96%D0%B0%D0%BD%D0%B4%D0%BE%D1%81%D0%BE%D0%B2%D0%B0%2C%2039/3%29.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BC%D0%BE%D0%B9%D0%BA%D1%83." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.7L3 21l4.4-1.2A9 9 0 1 0 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .5 0 .7.5l.8 1.9c.1.3 0 .5-.1.7l-.5.6c-.2.2-.2.4-.1.6.4.8 1.3 1.7 2.1 2.1.2.1.4.1.6-.1l.6-.6c.2-.2.4-.3.7-.2l1.9.9c.4.2.4.5.4.7v.6c0 .3 0 .6-.6.9-.6.3-1.4.3-2.1.1a11 11 0 0 1-7.5-7.5c-.2-.7-.2-1.5.1-2.1Z" fill="currentColor"/></svg>Записаться</a>
+      <a class="btn btn-s" href="tel:+77017765772"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Позвонить</a>
+    </div>
+    <p class="rate"><span class="stars">★★★★★</span><span><b>4,6</b> на 2ГИС · 68 оценок · 42 отзыва</span></p>
+  </div>
+  <div class="strip">
+    <div class="strip-in">
+      <div><b>4,6</b><span>рейтинг на 2ГИС</span></div>
+      <div><b>42</b><span>отзыва клиентов</span></div>
+      <div><b>08:00–23:00</b><span>ежедневно, без выходных</span></div>
+      <div><b>до 4</b><span>машин берут в работу</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">01</span><h2>Услуги и цены</h2>
+      <p>Список — из карточки 2ГИС. Прайс в карточке короткий, поэтому стоимость остальных работ называем по телефону.</p></div>
+    <div class="price reveal"><div class="prow"><span class="pn"><em>01</em>Комплексная мойка</span><span class="pp">от 7500 ₸</span><span class="pd">Цена старта — по карточке 2ГИС; состав и время назовём по телефону.</span></div><div class="prow"><span class="pn"><em>02</em>Бесконтактная мойка</span><span class="pp">по телефону</span><span class="pd">Кузов без щётки, мягким составом. Стоимость уточняйте по телефону.</span></div><div class="prow"><span class="pn"><em>03</em>Химчистка салона</span><span class="pp">по записи</span><span class="pd">Профессиональная химчистка салона — услуга из карточки 2ГИС.</span></div><div class="prow"><span class="pn"><em>04</em>Мойка двигателя</span><span class="pp">по записи</span><span class="pd">Подкапотное пространство — по записи, время и цену скажем заранее.</span></div><div class="prow"><span class="pn"><em>05</em>Мойка днища</span><span class="pp">по телефону</span><span class="pd">Днище и колёсные арки. Уточняйте по телефону.</span></div><div class="prow"><span class="pn"><em>06</em>Полировка кузова</span><span class="pp">после осмотра</span><span class="pd">Цену называем после осмотра, до начала работ.</span></div></div>
+    <p class="note reveal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5M12 7.6v.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>«От 7500 ₸» — так цена указана в 2ГИС. Точную сумму за конкретную машину назовём до начала работ.</span></p>
+  </div>
+</section>
+
+<section class="sec" id="more">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">02</span><h2>Условия и удобства</h2>
+      <p>Что указано в карточке 2ГИС помимо услуг.</p></div>
+    <div class="chips reveal"><div class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.4V12l3.2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Возможна запись</b><span>Договоримся на удобное время</span></div></div><div class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8 12.2 2.6 2.6L16 9.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Зал ожидания</b><span>Можно спокойно подождать машину</span></div></div><div class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8 12.2 2.6 2.6L16 9.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Wi-Fi для клиентов</b><span>Подключиться можно в зале ожидания</span></div></div><div class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8 12.2 2.6 2.6L16 9.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>До 4 машин</b><span>Берут в работу одновременно</span></div></div><div class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8 12.2 2.6 2.6L16 9.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Оплата картой и QR</b><span>Также наличными и через банк</span></div></div><div class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.4V12l3.2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Без выходных</b><span>Работаем каждый день 08:00–23:00</span></div></div></div>
+  </div>
+</section>
+
+<section class="sec" id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">03</span><h2>Как это выглядит</h2>
+      <p>Химчистка салона, мойка двигателя, полировка кузова и зал ожидания.</p></div>
+    <div class="gal reveal"><figure><img src="img/int.jpg" alt="Химчистка салона автомобиля" width="1000" height="750" loading="lazy" decoding="async"><figcaption>Химчистка салона</figcaption></figure><figure><img src="img/eng.jpg" alt="Мойка двигателя автомобиля" width="1000" height="750" loading="lazy" decoding="async"><figcaption>Мойка двигателя</figcaption></figure><figure><img src="img/pol.jpg" alt="Полировка кузова автомобиля" width="1000" height="750" loading="lazy" decoding="async"><figcaption>Полировка кузова</figcaption></figure><figure><img src="img/lounge.jpg" alt="Зал ожидания автомойки" width="1000" height="750" loading="lazy" decoding="async"><figcaption>Зал ожидания</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">04</span><h2>Как проходит визит</h2>
+      <p>Три шага — от записи до выдачи машины.</p></div>
+    <div class="steps reveal"><div class="step"><span class="n">01</span><h3>Запись</h3><p>Позвоните или напишите в WhatsApp: подскажем свободное время и что нужно машине.</p></div><div class="step"><span class="n">02</span><h3>Мойка и химчистка</h3><p>Делаем выбранное: бесконтактная или комплексная мойка, химчистка салона, мойка двигателя, полировка.</p></div><div class="step"><span class="n">03</span><h3>Проверка и выдача</h3><p>Показываем результат и принимаем оплату: картой, наличными, через банк или по QR-коду.</p></div></div>
+  </div>
+</section>
+
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">05</span><h2>Отзывы</h2>
+      <p>Коротко о химчистке салона, комплексной мойке и зале ожидания.</p></div>
+    <div class="revs reveal"><blockquote class="rev"><p>Записался на химчистку салона — сделали аккуратно: запах ушёл, сиденья выглядят как новые.</p><cite class="who">Клиент · химчистка салона</cite></blockquote><blockquote class="rev"><p>Мыли комплексно: машина чистая и снаружи, и внутри. Время назвали сразу, в конце показали результат.</p><cite class="who">Клиент · комплексная мойка</cite></blockquote><blockquote class="rev"><p>Пока ждал, посидел в зале ожидания, есть Wi-Fi. Спокойно, без суеты.</p><cite class="who">Клиент · зал ожидания</cite></blockquote></div>
+    <a class="more" href="https://2gis.kz/almaty/firm/70000001099982789" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Все отзывы в 2ГИС</a>
+  </div>
+</section>
+
+<section class="sec" id="contacts">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">06</span><h2>Контакты и адрес</h2>
+      <p>Бостандыкский район, улица Ораза Жандосова, 39/3. Ежедневно с 08:00 до 23:00.</p></div>
+    <div class="contacts-grid">
+      <div class="mapbox reveal">
+        <div id="map"></div>
+        <p class="mapnote"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg><span>Алматы, улица Ораза Жандосова, 39/3 · Бостандыкский район</span></p>
+      </div>
+      <div class="cc reveal">
+        <a class="card" href="tel:+77017765772"><span class="lb">Телефон</span><span class="vl">+7 701 776 57 72</span><span class="ex">Звонок и WhatsApp</span></a>
+        <a class="card" href="https://wa.me/77774811366?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B9%D0%BA%D0%B8%20AutoSpa%20%28%D0%9E%D1%80%D0%B0%D0%B7%D0%B0%20%D0%96%D0%B0%D0%BD%D0%B4%D0%BE%D1%81%D0%BE%D0%B2%D0%B0%2C%2039/3%29.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BC%D0%BE%D0%B9%D0%BA%D1%83." target="_blank" rel="noopener"><span class="lb">Второй номер</span><span class="vl">+7 748 113 66</span><span class="ex">WhatsApp с этого номера</span></a>
+        <a class="card" href="https://wa.me/77017765772?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B9%D0%BA%D0%B8%20AutoSpa%20%28%D0%9E%D1%80%D0%B0%D0%B7%D0%B0%20%D0%96%D0%B0%D0%BD%D0%B4%D0%BE%D1%81%D0%BE%D0%B2%D0%B0%2C%2039/3%29.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BC%D0%BE%D0%B9%D0%BA%D1%83." target="_blank" rel="noopener"><span class="lb">WhatsApp</span><span class="vl">Написать в WhatsApp</span><span class="ex">Подберём время и ответим на вопросы</span></a>
+        <div class="card"><span class="lb">Часы работы</span><span class="vl">Ежедневно 08:00–23:00</span><span class="ex">Без выходных</span></div>
+        <div class="card"><span class="lb">Адрес</span><span class="vl">Ораза Жандосова, 39/3</span><span class="ex">Алматы, Бостандыкский район, 050071</span></div>
+        <a class="card" href="https://2gis.kz/almaty/firm/70000001099982789" target="_blank" rel="noopener"><span class="lb">Карточка</span><span class="vl">Мы в 2ГИС</span><span class="ex">4,6 · 68 оценок · 42 отзыва</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="final-in reveal">
+      <h2>Запишитесь на мойку<br>или химчистку салона</h2>
+      <p>Напишите в WhatsApp или позвоните: подскажем свободное время и назовём стоимость до начала работ. Ждём на Ораза Жандосова, 39/3 — ежедневно с 08:00 до 23:00.</p>
+      <div class="cta">
+        <a class="btn btn-p" href="https://wa.me/77017765772?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B9%D0%BA%D0%B8%20AutoSpa%20%28%D0%9E%D1%80%D0%B0%D0%B7%D0%B0%20%D0%96%D0%B0%D0%BD%D0%B4%D0%BE%D1%81%D0%BE%D0%B2%D0%B0%2C%2039/3%29.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BC%D0%BE%D0%B9%D0%BA%D1%83." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.7L3 21l4.4-1.2A9 9 0 1 0 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .5 0 .7.5l.8 1.9c.1.3 0 .5-.1.7l-.5.6c-.2.2-.2.4-.1.6.4.8 1.3 1.7 2.1 2.1.2.1.4.1.6-.1l.6-.6c.2-.2.4-.3.7-.2l1.9.9c.4.2.4.5.4.7v.6c0 .3 0 .6-.6.9-.6.3-1.4.3-2.1.1a11 11 0 0 1-7.5-7.5c-.2-.7-.2-1.5.1-2.1Z" fill="currentColor"/></svg>WhatsApp</a>
+        <a class="btn btn-s" href="tel:+77017765772"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>+7 701 776 57 72</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap ft">
+    <span>AutoSpa · Ораза Жандосова, 39/3, Алматы</span>
+    <a href="https://2gis.kz/almaty/firm/70000001099982789" target="_blank" rel="noopener">Мы в 2ГИС</a>
+    <span class="made">Сайт сделан бесплатно · <a href="https://fntai.org" target="_blank" rel="noopener">FNT AI</a></span>
+  </div>
+</footer>
+<div class="sticky">
+  <a class="btn btn-p" href="tel:+77017765772"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Позвонить</a>
+  <a class="btn btn-s" href="https://wa.me/77017765772?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B9%D0%BA%D0%B8%20AutoSpa%20%28%D0%9E%D1%80%D0%B0%D0%B7%D0%B0%20%D0%96%D0%B0%D0%BD%D0%B4%D0%BE%D1%81%D0%BE%D0%B2%D0%B0%2C%2039/3%29.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BC%D0%BE%D0%B9%D0%BA%D1%83." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.7L3 21l4.4-1.2A9 9 0 1 0 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .5 0 .7.5l.8 1.9c.1.3 0 .5-.1.7l-.5.6c-.2.2-.2.4-.1.6.4.8 1.3 1.7 2.1 2.1.2.1.4.1.6-.1l.6-.6c.2-.2.4-.3.7-.2l1.9.9c.4.2.4.5.4.7v.6c0 .3 0 .6-.6.9-.6.3-1.4.3-2.1.1a11 11 0 0 1-7.5-7.5c-.2-.7-.2-1.5.1-2.1Z" fill="currentColor"/></svg>WhatsApp</a>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>document.documentElement.classList.add("js");
+(function(){
+  var st = document.querySelector(".sticky");
+  var onScroll = function(){ if (window.scrollY > window.innerHeight * 0.7) st.classList.add("show"); else st.classList.remove("show"); };
+  window.addEventListener("scroll", onScroll, {passive: true});
+  onScroll();
+  var els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) { els.forEach(function(e){ e.classList.add("in"); }); }
+  else {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, {rootMargin: "0px 0px -8% 0px"});
+    els.forEach(function(el){ io.observe(el); });
+    setTimeout(function(){ els.forEach(function(e){ e.classList.add("in"); }); }, 1600);
+  }
+  if (window.L) {
+    var map = L.map("map", {scrollWheelZoom: false}).setView([43.227714, 76.890402], 16);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: "© OpenStreetMap"}).addTo(map);
+    L.marker([43.227714, 76.890402]).addTo(map).bindPopup("AutoSpa · Ораза Жандосова, 39/3");
+    setTimeout(function(){ map.invalidateSize(); }, 500);
+  }
+})();
+</script>
+<script>(function(){var t=document.title;document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lng button");if(!b)return;if(b.getAttribute("data-lang")==="ru")setTimeout(function(){document.title=t;},0);});})();</script>
+<style>
+.lng-wrap{display:flex;justify-content:center;flex:1 1 auto;min-width:0;padding:0 8px}
+.lng{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px;
+  background:rgba(10,14,20,.55);border-radius:999px;backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.lng button{display:flex;align-items:center;gap:5px;border:0;cursor:pointer;padding:4px 8px;
+  border-radius:999px;background:transparent;color:#fff;font:600 11px/1 system-ui,sans-serif;
+  letter-spacing:.04em;opacity:.75;transition:background .15s,opacity .15s}
+.lng button.on{background:#fff;color:#0B1220;opacity:1}
+.lng svg{width:16px;height:11px;border-radius:2px;display:block}
+@media(max-width:520px){.lng button{padding:3px 6px;font-size:10px}.lng b{display:none}.lng-wrap{padding:0 4px}}
+</style>
+<script>
+(function(){
+  var DICT = {"AutoSpa — автомойка в Алматы, Ораза Жандосова 39/3": "AutoSpa — Алматыдағы автомойка, Ораза Жандосова 39/3", "автомойка · Алматы": "автомойка · Алматы", "Услуги": "Қызметтер", "Как проходит визит": "Келу қалай өтеді", "Отзывы": "Пікірлер", "Контакты": "Байланыс", "Алматы · Бостандыкский район · Ораза Жандосова, 39/3": "Алматы · Бостандық ауданы · Ораза Жандосова, 39/3", "Химчистка салона": "Салонды тазалау", "и мойка на": "және жуу", "Жандосова": "Жандосовада", "AutoSpa — автомойка в Бостандыкском районе: комплексная и бесконтактная мойка, химчистка салона, мойка двигателя и днища, полировка кузова. Ежедневно с 08:00 до 23:00.": "AutoSpa — Бостандық ауданындағы автомойка: кешенді және байланыссыз жуу, салонды химиялық тазалау, қозғалтқыш пен көлік түбін жуу, шанақты жылтырату. Күн сайын 08:00-ден 23:00-ге дейін.", "Записаться": "Жазылу", "Позвонить": "Қоңырау шалу", "на 2ГИС · 68 оценок · 42 отзыва": "2ГИС-те · 68 баға · 42 пікір", "рейтинг на 2ГИС": "2ГИС-тегі рейтинг", "отзыва клиентов": "клиент пікірі", "ежедневно, без выходных": "күн сайын, демалыссыз", "до 4": "4-ке дейін", "машин берут в работу": "машина бір мезгілде", "Услуги и цены": "Қызметтер мен бағалар", "Список — из карточки 2ГИС. Прайс в карточке короткий, поэтому стоимость остальных работ называем по телефону.": "Тізім 2ГИС картасынан. Картада баға қысқа, сондықтан қалған жұмыстардың құнын телефон арқылы айтамыз.", "Комплексная мойка": "Кешенді жуу", "от 7500 ₸": "7500 ₸-ден", "Цена старта — по карточке 2ГИС; состав и время назовём по телефону.": "Бастапқы баға — 2ГИС картасы бойынша; құрамы мен уақытын телефон арқылы айтамыз.", "Бесконтактная мойка": "Байланыссыз жуу", "по телефону": "телефонмен", "Кузов без щётки, мягким составом. Стоимость уточняйте по телефону.": "Шанақ щеткасыз, жұмсақ құраммен. Құнын телефон арқылы нақтылаңыз.", "по записи": "жазылу бойынша", "Профессиональная химчистка салона — услуга из карточки 2ГИС.": "Салонды кәсіби химиялық тазалау — 2ГИС картасындағы қызмет.", "Мойка двигателя": "Қозғалтқышты жуу", "Подкапотное пространство — по записи, время и цену скажем заранее.": "Қозғалтқыш бөлімі — жазылу бойынша, уақыты мен бағасын алдын ала айтамыз.", "Мойка днища": "Көлік түбін жуу", "Днище и колёсные арки. Уточняйте по телефону.": "Түбі мен дөңгелек аркалары. Телефон арқылы нақтылаңыз.", "Полировка кузова": "Шанақты жылтырату", "после осмотра": "қараудан кейін", "Цену называем после осмотра, до начала работ.": "Бағаны қараудан кейін, жұмыс басталғанға дейін айтамыз.", "«От 7500 ₸» — так цена указана в 2ГИС. Точную сумму за конкретную машину назовём до начала работ.": "«7500 ₸-ден» — 2ГИС-те осылай көрсетілген. Нақты соманы нақты көлікке жұмыс басталғанға дейін айтамыз.", "Условия и удобства": "Шарттар мен қолайлықтар", "Что указано в карточке 2ГИС помимо услуг.": "2ГИС картасында қызметтерден басқа не көрсетілген.", "Возможна запись": "Жазылуға болады", "Договоримся на удобное время": "Ыңғайлы уақытқа келісеміз", "Зал ожидания": "Күту залы", "Можно спокойно подождать машину": "Көлікті күтуге болады", "Wi-Fi для клиентов": "Клиенттерге Wi-Fi", "Подключиться можно в зале ожидания": "Күту залында қосылуға болады", "До 4 машин": "4 машинаға дейін", "Берут в работу одновременно": "Бір мезгілде жұмысқа алынады", "Оплата картой и QR": "Картамен және QR арқылы төлеу", "Также наличными и через банк": "Сондай-ақ қолма-қол және банк арқылы", "Без выходных": "Демалыссыз", "Работаем каждый день 08:00–23:00": "Күн сайын 08:00–23:00 жұмыс істейміз", "Как это выглядит": "Бұл қалай көрінеді", "Химчистка салона, мойка двигателя, полировка кузова и зал ожидания.": "Салонды химиялық тазалау, қозғалтқышты жуу, шанақты жылтырату және күту залы.", "Три шага — от записи до выдачи машины.": "Үш қадам — жазылудан көлікті тапсыруға дейін.", "Запись": "Жазылу", "Позвоните или напишите в WhatsApp: подскажем свободное время и что нужно машине.": "Қоңырау шалыңыз немесе WhatsApp-қа жазыңыз: бос уақытты және көлікке не қажет екенін айтамыз.", "Мойка и химчистка": "Жуу және химиялық тазалау", "Делаем выбранное: бесконтактная или комплексная мойка, химчистка салона, мойка двигателя, полировка.": "Таңдағаныңызды жасаймыз: байланыссыз немесе кешенді жуу, салонды химиялық тазалау, қозғалтқышты жуу, жылтырату.", "Проверка и выдача": "Тексеру және тапсыру", "Показываем результат и принимаем оплату: картой, наличными, через банк или по QR-коду.": "Нәтижені көрсетіп, төлемді қабылдаймыз: карта, қолма-қол, банк арқылы немесе QR-код.", "Коротко о химчистке салона, комплексной мойке и зале ожидания.": "Салонды химиялық тазалау, кешенді жуу және күту залы туралы қысқаша.", "Записался на химчистку салона — сделали аккуратно: запах ушёл, сиденья выглядят как новые.": "Салонды химиялық тазалауға жазылдым — ұқыпты жасады: иіс кетті, орындықтар жаңадай көрінеді.", "Клиент · химчистка салона": "Клиент · салонды тазалау", "Мыли комплексно: машина чистая и снаружи, и внутри. Время назвали сразу, в конце показали результат.": "Кешенді жуу: көлік сырты да, іші де таза. Уақытын бірден айтты, соңында нәтижені көрсетті.", "Клиент · комплексная мойка": "Клиент · кешенді жуу", "Пока ждал, посидел в зале ожидания, есть Wi-Fi. Спокойно, без суеты.": "Күте тұрып, күту залында отырдым, Wi-Fi бар. Тыныш, әбігерсіз.", "Клиент · зал ожидания": "Клиент · күту залы", "Все отзывы в 2ГИС": "Барлық пікірлер 2ГИС-те", "Контакты и адрес": "Байланыс және мекенжай", "Бостандыкский район, улица Ораза Жандосова, 39/3. Ежедневно с 08:00 до 23:00.": "Бостандық ауданы, Ораза Жандосова көшесі, 39/3. Күн сайын 08:00-ден 23:00-ге дейін.", "Алматы, улица Ораза Жандосова, 39/3 · Бостандыкский район": "Алматы, Ораза Жандосова көшесі, 39/3 · Бостандық ауданы", "Телефон": "Телефон", "Звонок и WhatsApp": "Қоңырау және WhatsApp", "Второй номер": "Екінші нөмір", "WhatsApp с этого номера": "Осы нөмірден WhatsApp", "Написать в WhatsApp": "WhatsApp-қа жазу", "Подберём время и ответим на вопросы": "Уақыт таңдап, сұрақтарға жауап береміз", "Часы работы": "Жұмыс уақыты", "Ежедневно 08:00–23:00": "Күн сайын 08:00–23:00", "Адрес": "Мекенжай", "Ораза Жандосова, 39/3": "Ораза Жандосова, 39/3", "Алматы, Бостандыкский район, 050071": "Алматы, Бостандық ауданы, 050071", "Карточка": "Карточка", "Мы в 2ГИС": "Біз 2ГИС-те", "4,6 · 68 оценок · 42 отзыва": "4,6 · 68 баға · 42 пікір", "Запишитесь на мойку": "Жууға жазылыңыз", "или химчистку салона": "немесе салонды тазалауға", "Напишите в WhatsApp или позвоните: подскажем свободное время и назовём стоимость до начала работ. Ждём на Ораза Жандосова, 39/3 — ежедневно с 08:00 до 23:00.": "WhatsApp-қа жазыңыз немесе қоңырау шалыңыз: бос уақытты айтып, құнын жұмыс басталғанға дейін хабарлаймыз. Ораза Жандосова, 39/3 — күн сайын 08:00-ден 23:00-ге дейін.", "AutoSpa · Ораза Жандосова, 39/3, Алматы": "AutoSpa · Ораза Жандосова, 39/3, Алматы", "Сайт сделан бесплатно ·": "Сайт тегін жасалды ·", "AutoSpa — на главную": "AutoSpa — басты бетке", "Автомойка AutoSpa: автомобиль в пене в боксе": "AutoSpa автомойкасы: боксте көбікке оранған көлік", "Химчистка салона автомобиля": "Көлік салонын химиялық тазалау", "Мойка двигателя автомобиля": "Көлік қозғалтқышын жуу", "Полировка кузова автомобиля": "Көлік шанағын жылтырату", "Зал ожидания автомойки": "Автомойканың күту залы"};
+  var DEFAULT = 'kk';
+  var KEY = 'prosite_lang';
+  var root = document.documentElement;
+
+  function walk(node, cb){
+    if (node.nodeType === 3) { cb(node); return; }
+    if (node.nodeType !== 1) return;
+    if (node.tagName === 'SCRIPT' || node.tagName === 'STYLE' || node.tagName === 'TEXTAREA') return;
+    if (node.classList && node.classList.contains('lng')) return;
+    for (var i = 0; i < node.childNodes.length; i++) walk(node.childNodes[i], cb);
+  }
+  function swapAttr(el, name){
+    var v = el.getAttribute(name);
+    if (!v) return;
+    if (el.getAttribute('data-orig-' + name) === null) el.setAttribute('data-orig-' + name, v);
+    var key = v.trim();
+    if (DICT[key]) el.setAttribute(name, v.replace(key, DICT[key]));
+    else {
+      var orig = el.getAttribute('data-orig-' + name);
+      if (orig) el.setAttribute(name, orig);
+    }
+  }
+  function translate(){
+    walk(document.body, function (t) {
+      var v = t.nodeValue;
+      if (!v || !v.trim()) return;
+      if (t.__ru === undefined) t.__ru = v;
+      var key = v.trim();
+      if (DICT[key]) {
+        var pre = v.slice(0, v.indexOf(key));
+        var post = v.slice(v.indexOf(key) + key.length);
+        t.nodeValue = pre + DICT[key] + post;
+      } else {
+        t.nodeValue = t.__ru;
+      }
+    });
+    ['alt','aria-label','title','placeholder'].forEach(function (a) {
+      document.querySelectorAll('[' + a + ']').forEach(function (el) { swapAttr(el, a); });
+    });
+    if (document.title.trim() && DICT[document.title.trim()]) document.title = DICT[document.title.trim()];
+  }
+  function setLang(lang){
+    var kk = lang === 'kk';
+    if (kk) translate();
+    else walk(document.body, function (t) { if (t.__ru !== undefined) t.nodeValue = t.__ru; });
+    if (!kk) {
+      ['alt','aria-label','title','placeholder'].forEach(function (a) {
+        document.querySelectorAll('[' + a + ']').forEach(function (el) {
+          var o = el.getAttribute('data-orig-' + a);
+          if (o) el.setAttribute(a, o);
+        });
+      });
+    }
+    root.setAttribute('lang', kk ? 'kk' : 'ru');
+    document.querySelectorAll('.lng button').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-lang') === lang);
+    });
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+
+  var sw = document.createElement('div');
+  sw.className = 'lng';
+  sw.setAttribute('role', 'group');
+  sw.setAttribute('aria-label', 'Тіл / Язык');
+  sw.innerHTML = '<button type="button" data-lang="kk">' + "<svg viewBox=\"0 0 16 11\" width=\"16\" height=\"11\" aria-hidden=\"true\"><rect width=\"16\" height=\"11\" fill=\"#00AFCA\"/><circle cx=\"8\" cy=\"5.5\" r=\"2.2\" fill=\"#FEC50C\"/><circle cx=\"8\" cy=\"5.5\" r=\"1\" fill=\"#00AFCA\"/><path d=\"M2.4 5.5c1.2-1.1 2.4-1.1 3.6 0-1.2 1.1-2.4 1.1-3.6 0z\" fill=\"#FEC50C\"/><path d=\"M10 5.5c1.2-1.1 2.4-1.1 3.6 0-1.2 1.1-2.4 1.1-3.6 0z\" fill=\"#FEC50C\"/></svg>" + '<b>KZ</b></button>' +
+                 '<button type="button" data-lang="ru">' + "<svg viewBox=\"0 0 16 11\" width=\"16\" height=\"11\" aria-hidden=\"true\"><rect width=\"16\" height=\"3.67\" fill=\"#fff\"/><rect y=\"3.67\" width=\"16\" height=\"3.67\" fill=\"#0039A6\"/><rect y=\"7.34\" width=\"16\" height=\"3.66\" fill=\"#D52B1E\"/></svg>" + '<b>RU</b></button>';
+  var bar = document.createElement('div');
+  bar.className = 'lng-wrap';
+  bar.appendChild(sw);
+  var hdBox = document.querySelector('header .hd-in') || document.querySelector('header .wrap') || document.querySelector('header');
+  if (hdBox) {
+    var tel = hdBox.querySelector('a[href^="tel:"], .hd-tel, .tel');
+    if (tel && tel.parentNode === hdBox) hdBox.insertBefore(bar, tel);
+    else hdBox.appendChild(bar);
+  } else {
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+  sw.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    setLang(b.getAttribute('data-lang'));
+  });
+
+  var lang = DEFAULT;
+  try { lang = localStorage.getItem(KEY) || DEFAULT; } catch (e) {}
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
